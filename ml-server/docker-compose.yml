@@ -1,0 +1,30 @@
+# Oracle Cloud VM: the ML service + Caddy (free HTTPS certificate from Let's Encrypt).
+# Start:  docker compose up -d --build      Logs:  docker compose logs -f ml
+services:
+  ml:
+    build: .
+    restart: unless-stopped
+    env_file: .env                     # HF_TOKEN, API_KEY (never commit this file)
+    volumes:
+      - hf-cache:/home/user/hf-cache   # the 2.7 GB of models are downloaded once and kept
+    expose:
+      - "7860"                         # only Caddy can reach it, not the internet directly
+    mem_limit: 10g                     # leaves room for the system on a 12 GB VM
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - ML_DOMAIN=${ML_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - ml
+
+volumes:
+  hf-cache:
+  caddy-data:

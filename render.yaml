@@ -1,0 +1,23 @@
+# Render blueprint: the website (React, built into frontend/dist) and the API (Express + Node.js)
+# as ONE free web service. Database: MongoDB Atlas. The 8 models: the ML service in ml-server/ (Oracle VM).
+services:
+  - type: web
+    name: comment-guard
+    runtime: node
+    plan: free
+    buildCommand: npm run setup && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production          # refuses demo mode and a missing MONGO_URI
+      - key: MONGO_URI             # MongoDB Atlas address with the NEW password
+        sync: false
+      - key: ML_URL                # https://<your-name>.duckdns.org
+        sync: false
+      - key: ML_KEY                # the same value as API_KEY on the ML server
+        sync: false
+      - key: ADMIN_KEY             # needed only to delete saved comments; leave empty to switch deleting off
+        sync: false

@@ -1,0 +1,13 @@
+# same versions as the Colab notebook (models saved with joblib need the same scikit-learn and numpy)
+transformers==5.22.1
+scikit-learn==1.6.1
+numpy==2.4.6
+joblib==1.6.0
+shap==0.54.1
+easyocr==1.7.2
+pandas==2.2.3
+emoji==2.16.0
+pillow
+fastapi
+uvicorn
+huggingface_hub

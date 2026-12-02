@@ -1,0 +1,9 @@
+# HTTPS for the ML service. ML_DOMAIN is your free DuckDNS name, e.g. comment-guard-ml.duckdns.org
+{$ML_DOMAIN} {
+	encode gzip
+	reverse_proxy ml:7860 {
+		transport http {
+			read_timeout 300s
+		}
+	}
+}
